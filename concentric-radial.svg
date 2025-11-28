@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="100mm" height="100mm" viewBox="-50 -50 100 100">
+
+  <!-- Outer boundary -->
+  <circle cx="0" cy="0" r="50" fill="none" stroke="none"/>
+
+  <g>
+    <!-- Concentric ring generator -->
+    <script type="text/javascript"><![CDATA[
+      const svg = document.currentScript.parentNode;
+      const spacing = 4; // radial step
+      const rdot = 1;    // dot radius
+
+      for (let r = spacing; r <= 50; r += spacing) {
+        const circ = 2 * Math.PI * r;
+        const count = Math.floor(circ / spacing);
+
+        for (let k = 0; k < count; k++) {
+          const ang = (2*Math.PI * k) / count;
+          const cx = r * Math.cos(ang);
+          const cy = r * Math.sin(ang);
+
+          // Only place inside outer circle
+          if (cx*cx + cy*cy <= 50*50) {
+            const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c.setAttribute("cx", cx);
+            c.setAttribute("cy", cy);
+            c.setAttribute("r", rdot);
+            svg.appendChild(c);
+          }
+        }
+      }
+    ]]></script>
+  </g>
+</svg>
